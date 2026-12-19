@@ -524,6 +524,18 @@ folder. Not read: Orca's own journal (`agent-session-journal.db`), which
 holds a chat that never got a CLI transcript. Verification:
 `TestOrcaHomesSessions`, `TestOrcaHomesFollowConsent`.
 
+Kettu's isolated agent folders under `~/.kettu/agents/` (`<harness>~<slug>`,
+[`kettu_homes.go`](../../internal/sessions/kettu_homes.go), Kettu read at
+v0.1.84; #10765) are read the same way: `codex~<slug>` as a Codex home
+(`kettuCodexFiles`), `claude-code~<slug>` and `claude~<slug>` as Claude Code
+folders (`kettuClaudeFiles`, `kettuClaudeOwnDirs`), and
+`antigravity~<slug>/.gemini/antigravity-cli` as an `agy` source
+(`kettuAgyDirsFrom`). Each stays its CLI's own agent (no `App`), read only,
+behind that CLI's `Reads` consent, in `Found` and `Dirs`, and skips any folder
+linked to a store already read (`sameFolder`, `orcaOwnFolder`, `orcaCopies`).
+Verification: `TestKettuHomesSessions`, `TestKettuAgySessions`,
+`TestKettuHomesFollowConsent`, `TestKettuDayOf`.
+
 A ZCode request names its session without the `sess_` prefix ZCode's
 database gives it, so `Titles` looks a `zcode:` key up under both and
 answers under the id asked for (#5195). Verification:
@@ -2126,7 +2138,8 @@ sign-in, the profile under `<T3 Code's folder>/userdata/providers/antigravity/`
 (or `dev/…` for its dev server; the folder is `$T3CODE_HOME` or `~/.t3`,
 `appdir.T3Code`), and those requests go to Google, not through the gateway
 (zzzkl on X; `TestAgyCallsInT3Code`, on what agy 1.5.10 wrote run that way).
-Both are `agySources`, listed read only with agy's own ids and no resume
+Both are `agySources` (along with Kettu's `antigravity~<slug>` folders,
+`kettuAgyDirsFrom`), listed read only with agy's own ids and no resume
 (`agy --conversation` would look in agy's own folder), so Memory reads
 them as it reads every listed conversation (SSNQT on X: T3 Code's
 Antigravity chats never reached Memory; `TestT3CodeAgySessions`,

@@ -121,7 +121,8 @@ type agySource struct {
 // keeps them in for an editor that asks for antigravity-acp (Android
 // Studio's, #8355), each isolated account Cindy gives agy
 // (cindyAgyDirs), each folder Orca runs agy in for its chats
-// (orcaAgyDirs) and each profile T3 Code runs agy on (t3AgyDirs). All
+// (orcaAgyDirs), each profile T3 Code runs agy on (t3AgyDirs) and each
+// isolated Antigravity agent Kettu adds (kettuAgyDirsFrom). All
 // but agy's own are read only: their account state belongs to the app,
 // and agy's usual --conversation would open its own folder. Cindy's are
 // read only while Cindy's sessions are read too, as what is in them is
@@ -141,6 +142,9 @@ func agySources() []agySource {
 	}
 	for _, d := range t3AgyDirs() {
 		out = append(out, agySource{dir: d, shown: t3AgyShown(d), readOnly: true})
+	}
+	for _, d := range kettuAgyDirsFrom(out) {
+		out = append(out, agySource{dir: d, readOnly: true})
 	}
 	return out
 }

@@ -107,8 +107,10 @@ func claudeOwnFiles(id string) (mains, own []file) {
 	owner := map[string]bool{} // the keys a folder before has
 	dirs := ClaudeDirs()
 	theirs := len(dirs)
-	// and Orca's own account folders', read only, as claudeFiles has them
-	for i, dir := range append(slices.Clip(dirs), orcaClaudeOwnDirs(dirs)...) {
+	// and Orca's and Kettu's own account folders', read only, as claudeFiles has them
+	allDirs := append(slices.Clip(dirs), orcaClaudeOwnDirs(dirs)...)
+	allDirs = append(allDirs, kettuClaudeOwnDirs(dirs)...)
+	for i, dir := range allDirs {
 		orcas := i >= theirs
 		projects := filepath.Join(dir, "projects")
 		var here, mine []file

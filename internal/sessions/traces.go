@@ -92,10 +92,14 @@ func traceLineFiles() []file {
 	// is shared (heldFiles)
 	files := slices.Concat(codexFiles(), piFiles())
 	claude := func(agent, dir string) { files = append(files, ccFiles(agent, dir)...) }
-	for _, d := range ClaudeDirs() {
+	ownClaude := ClaudeDirs()
+	for _, d := range ownClaude {
 		claude("claude", d)
 	}
-	for _, d := range orcaClaudeOwnDirs(ClaudeDirs()) {
+	for _, d := range orcaClaudeOwnDirs(ownClaude) {
+		claude("claude", d)
+	}
+	for _, d := range kettuClaudeOwnDirs(ownClaude) {
 		claude("claude", d)
 	}
 	for _, dir := range desktopReadDirs() {

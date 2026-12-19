@@ -265,7 +265,8 @@ func Found() []string {
 		claude = append(claude, filepath.Join(d, "projects"))
 	}
 	orcaCodex, orcaClaude := orcaFolders()
-	add("claude", append(claude, orcaClaude...)...)
+	kettuCodex, kettuClaude := kettuFolders()
+	add("claude", slices.Concat(claude, orcaClaude, kettuClaude)...)
 	var desktop []string
 	for _, d := range callDesktopDirs() {
 		desktop = append(desktop, filepath.Join(d, "local-agent-mode-sessions"), filepath.Join(d, "claude-code-sessions"))
@@ -275,7 +276,7 @@ func Found() []string {
 	for _, h := range CodexDirs() {
 		codex = append(codex, filepath.Join(h, "sessions"), filepath.Join(h, "archived_sessions"))
 	}
-	add("codex", append(codex, orcaCodex...)...)
+	add("codex", slices.Concat(codex, orcaCodex, kettuCodex)...)
 	add("opencode", OpenCodeDir())
 	add("pi", PiDir())
 	add("raft", filepath.Join(SlockDir(), "agents"))
